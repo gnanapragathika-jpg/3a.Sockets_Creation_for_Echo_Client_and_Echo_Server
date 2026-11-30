@@ -9,81 +9,34 @@ Sockets Links.
  server .
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
+
+## client.py
 ```
-SERVER:
-import socket
-import threading
-
-def handle_client(conn, addr):
-    print(f"Connected to {addr}")
-    
-    while True:
-try:
-            data = conn.recv(1024).decode()
-            
-            if not data:
-                break
-            
-            print(f"Received from {addr}: {data}")
-            conn.send(f"Echo: {data}".encode())
-        
-        except:
-            break
-    
-    print(f"Connection closed with {addr}")
-    conn.close()
-
-
-server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-host = "127.0.0.1"
-port = 12345
-
-server.bind((host, port))
-server.listen(5)
-
-print("Server is running and waiting for connections...")
-
-while True:
-    conn, addr = server.accept()
-    
-    client_thread = threading.Thread(target=handle_client, args=(conn, addr))
-    client_thread.start()
-
-CLIENT:
-
-import socket
-
-client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-
-host = "127.0.0.1"
-port = 12345
-
-client.connect((host, port))
-
-print("Connected to server. Type 'exit' to quit.")
-
-while True:
-    message = input("Enter message: ")
-    
-    if message.lower() == "exit":
-        client.send("Client disconnected".encode())
-        break
-    
-    client.send(message.encode())
-
-response = client.recv(1024).decode()
-    print("Server says:", response)
-
-client.close()
+import socket 
+s=socket.socket() 
+s.connect(('localhost',8000)) 
+while True: 
+    msg=input("Client > ") 
+    s.send(msg.encode()) 
+    print("Server > ",s.recv(1024).decode())
 ```
-## OUPUT
 
-<img width="1919" height="371" alt="image" src="https://github.com/user-attachments/assets/13bdd2f1-0a82-4928-abb6-a003906e9063" />
+## server.py
+```
+import socket 
+s=socket.socket() 
+s.bind(('localhost',8000)) 
+s.listen(5) 
+c,addr=s.accept() 
+while True: 
+    ClientMessage=c.recv(1024).decode() 
+    c.send(ClientMessage.encode())
+```
 
-<img width="1919" height="385" alt="image" src="https://github.com/user-attachments/assets/9ae26698-dc3b-43b2-b362-2e00c1b4ec9f" />
+## Output
 
+<img width="1489" height="350" alt="691419951-13e36502-6471-4fbe-99d9-470de5c80084" src="https://github.com/user-attachments/assets/271a56b5-1de6-4821-b4fb-f44e10c574db" />
 
-## RESULT
-Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links 
-was successfully created and executed.
+## Result
+
+Thus, the python program for creating Echo Client and Echo Server using TCP Sockets Links was successfully created and executed.
